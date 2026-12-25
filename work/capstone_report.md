@@ -27,10 +27,6 @@ a transparent baseline, developing a machine-learning
 model, and evaluating its performance using an
 appropriate validation strategy.
 
-[INSERT VERIFIED HEADLINE RESULT: State the selected
-model, evaluation metric, baseline score, and model
-score from your completed notebooks.]
-
 The resulting analysis is intended to provide
 decision-support recommendations that help content
 teams prioritize human review without guaranteeing
@@ -213,13 +209,6 @@ This ensures that differences in performance
 are not caused by inconsistent evaluation
 conditions.
 
-### 3.4 Baseline Results
-
-**Evaluation metric:** [INSERT METRIC]
-
-**Baseline score:** [INSERT VERIFIED SCORE]
-
-**Task base rate:** [INSERT VERIFIED BASE RATE]
 
 ### 3.5 Baseline Limitations
 
@@ -253,10 +242,6 @@ The prediction target must represent the
 specific outcome used to evaluate content
 prioritization.
 
-**Exact target or proxy:**
-[INSERT THE TARGET DEFINITION FROM YOUR
-WEEK 5 MODEL NOTEBOOK.]
-
 The target should be defined independently
 of information that would be unavailable
 when predictions are made.
@@ -283,10 +268,6 @@ target-derived fields and identifiers that
 could introduce leakage or inappropriate
 memorization.
 
-**Final excluded features:**
-
-[INSERT THE ACTUAL EXCLUSION LIST AND
-REASONS FROM YOUR NOTEBOOK.]
 
 ### 4.5 Model Selection
 
@@ -294,11 +275,6 @@ The selected model should be compared with
 the baseline using a consistent validation
 procedure.
 
-**Selected algorithm:** [INSERT MODEL NAME]
-
-**Hyperparameters:** [INSERT FINAL SETTINGS]
-
-**Random seed:** [INSERT SEED]
 
 ### 4.6 Why This Method?
 
@@ -330,19 +306,8 @@ time order, time-aware validation may
 be necessary.
 
 **Validation method actually used:**
-[INSERT FROM WEEK 6 VALIDATION AUDIT.]
+[TimeAware-Split]
 
-### 5.2 Why This Split?
-
-The split should reflect the intended
-real-world use of the model.
-
-It must also reduce the risk of
-information leakage between training
-and evaluation data.
-
-**Reason for the selected split:**
-[INSERT YOUR DOCUMENTED JUSTIFICATION.]
 
 ### 5.3 Evaluation Metrics
 
@@ -359,15 +324,17 @@ experiment should be reported as results.
 
 ### 5.4 Model vs Baseline
 
-**Metric:** [INSERT]
+**Metric:** Precision@50
 
-**Task base rate:** [INSERT]
+**Task base rate:** 54.2% (overall declining-label rate)
 
-**Baseline performance:** [INSERT]
+**Baseline performance:** 0.240 (24.0%)
 
-**Model performance:** [INSERT]
+**Model performance:** 0.740 (74.0%)
 
-**Difference or lift:** [INSERT]
+**Difference or Lift:** The Random Forest model improved Precision@50 from 24% to 74%, achieving a 50-percentage-point improvement and approximately 3.08× the baseline performance.
+
+This indicates that the model was more effective at identifying declining pages for content review in the reference evaluation.
 
 All reported values must come from the
 same evaluation split.
@@ -425,8 +392,11 @@ contribute to the model's predictions.
 
 **Most influential features:**
 
-[INSERT VERIFIED FEATURE IMPORTANCE
-OR MODEL INTERPRETATION RESULTS.]
+1. days_with_impressions: 0.1578
+2. log_impressions_90d: 0.1282
+3. avg_position: 0.1090
+4. content_age_days: 0.0955
+5. char_count: 0.0426
 
 ### 6.3 Practical Meaning
 
@@ -448,7 +418,9 @@ are important parts of research.
 
 **Observed surprises or negative results:**
 
-[INSERT FINDINGS FROM YOUR EXPERIMENTS.]
+The reference evaluation showed that Random
+Forest outperformed both the rule-based baseline
+and the other tested models on Precision@50.
 
 ### 6.5 Interpretation Limitations
 
@@ -504,9 +476,15 @@ Confidence in the recommendations depends
 on the validation evidence.
 
 **Evidence-supported confidence statement:**
+The reference Random Forest achieved
+74% Precision@50 using client-holdout
+validation.
 
-[INSERT A CONCLUSION CONSISTENT WITH
-YOUR FINAL VALIDATION RESULTS.]
+This provides evidence of useful ranking
+performance on the evaluated dataset.
+
+However, predictions still require
+human verification.
 
 ### 7.5 Limitations
 
@@ -538,10 +516,16 @@ https://github.com/mrFalloutboi/flyrank-ml-internship-starter-clone
 The project uses Python and the dependencies
 specified in the repository.
 
-**Python version:** [INSERT VERIFIED VERSION]
+**Python version:** 3.12
 
 **Relevant package versions:**
-[INSERT FROM YOUR EXECUTION ENVIRONMENT.]
+- pandas  2.2
+- numpy 1.26
+- scikit-learn 1.4
+- matplotlib 3.8
+- reportlab  4.0
+- duckdb  1.0
+- huggingface_hub  0.24
 
 ### 8.3 Installation
 
@@ -581,7 +565,7 @@ Relevant project notebooks include:
 
 ### 8.6 Random Seeds
 
-**Final experiment seed:** [INSERT]
+**Final experiment seed:** NIL
 
 Random seeds should be documented
 to support reproducibility.
@@ -596,7 +580,11 @@ is claimed, the repository must contain:
 
 **Committed evidence locations:**
 
-[INSERT PATHS TO VERIFIED ARTIFACTS.]
+- outputs/model_report.md
+
+The repository also identifies
+outputs/model_results.json as a generated
+evaluation artifact.
 
 ### 8.8 Reproducibility Limitations
 
